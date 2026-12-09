@@ -20,4 +20,9 @@ PUBLIC_IP_ENDPOINT = "/v1/publicip/ip"
 STATUS_UPDATE_INTERVAL = timedelta(seconds=60)
 PUBLIC_IP_UPDATE_INTERVAL = timedelta(minutes=5)
 
-PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.DEVICE_TRACKER, Platform.SWITCH]
+PLATFORMS: list[Platform] = [
+    Platform.SENSOR,
+    Platform.BINARY_SENSOR,
+    Platform.DEVICE_TRACKER,
+    Platform.SWITCH,
+]

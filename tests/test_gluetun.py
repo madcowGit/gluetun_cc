@@ -10,6 +10,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.update_coordinator import UpdateFailed
 
 from custom_components.gluetun_cc import _entry_settings, config_flow, coordinator
+from custom_components.gluetun_cc.binary_sensor import GluetunConnectedBinarySensor
 from custom_components.gluetun_cc.const import (
     CONF_INSTANCE_NAME,
     DEFAULT_BASE_URL,
@@ -144,6 +145,20 @@ def test_api_get_json_rejects_non_object_response(monkeypatch):
 
     with pytest.raises(UpdateFailed):
         asyncio.run(api.get_json(VPN_STATUS_ENDPOINT))
+
+
+@pytest.mark.parametrize(
+    ("ip_address", "expected"),
+    [("198.51.100.10", True), ("", False), ("   ", False), (None, False)],
+)
+def test_connected_binary_sensor_is_on_when_ip_is_assigned(ip_address, expected):
+    vpn_coordinator = MagicMock()
+    vpn_coordinator.data = {"public_ip": ip_address}
+    sensor = GluetunConnectedBinarySensor(
+        vpn_coordinator, "home-vpn", MagicMock()
+    )
+
+    assert sensor.is_on is expected
 
 
 def test_api_set_vpn_status_sends_put_request(monkeypatch):
