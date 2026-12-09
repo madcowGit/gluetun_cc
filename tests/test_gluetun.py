@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 import voluptuous as vol
+from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.update_coordinator import UpdateFailed
 
@@ -157,6 +158,13 @@ def test_connected_binary_sensor_is_on_when_ip_is_assigned(ip_address, expected)
     sensor = GluetunConnectedBinarySensor(vpn_coordinator, "home-vpn", MagicMock())
 
     assert sensor.is_on is expected
+
+
+def test_connected_binary_sensor_uses_connectivity_device_class():
+    vpn_coordinator = MagicMock()
+    sensor = GluetunConnectedBinarySensor(vpn_coordinator, "home-vpn", MagicMock())
+
+    assert sensor.device_class is BinarySensorDeviceClass.CONNECTIVITY
 
 
 def test_api_set_vpn_status_sends_put_request(monkeypatch):
