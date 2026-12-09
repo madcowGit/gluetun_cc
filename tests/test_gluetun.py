@@ -154,9 +154,7 @@ def test_api_get_json_rejects_non_object_response(monkeypatch):
 def test_connected_binary_sensor_is_on_when_ip_is_assigned(ip_address, expected):
     vpn_coordinator = MagicMock()
     vpn_coordinator.data = {"public_ip": ip_address}
-    sensor = GluetunConnectedBinarySensor(
-        vpn_coordinator, "home-vpn", MagicMock()
-    )
+    sensor = GluetunConnectedBinarySensor(vpn_coordinator, "home-vpn", MagicMock())
 
     assert sensor.is_on is expected
 
