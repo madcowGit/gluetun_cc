@@ -4,6 +4,7 @@ import asyncio
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
+import aiohttp
 import pytest
 import voluptuous as vol
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
@@ -98,6 +99,28 @@ def test_validate_connection_sends_api_key(monkeypatch):
         "Accept": "application/json",
         "X-API-Key": "key",
     }
+
+
+def test_validate_connection_accepts_json_sent_as_text_plain(monkeypatch):
+    """Gluetun does not set a Content-Type, so its JSON arrives as text/plain."""
+
+    async def json_like_aiohttp(*, content_type="application/json"):
+        if content_type is not None:
+            raise aiohttp.ContentTypeError(
+                MagicMock(), (), message="unexpected mimetype: text/plain"
+            )
+        return {"status": "running"}
+
+    context = _response_context(200)
+    context.__aenter__.return_value.json = json_like_aiohttp
+    session = MagicMock()
+    session.get.return_value = context
+    monkeypatch.setattr(config_flow, "async_get_clientsession", lambda hass: session)
+
+    assert (
+        asyncio.run(config_flow._validate_connection(MagicMock(), "http://gluetun", ""))
+        is None
+    )
 
 
 @pytest.mark.parametrize(
