@@ -205,9 +205,7 @@ def test_entity_names_do_not_start_with_gluetun():
     entities = [
         GluetunStatusSensor(vpn_coordinator, "home-vpn", device_info),
         *(
-            GluetunPublicIpSensor(
-                ip_coordinator, description, "home-vpn", device_info
-            )
+            GluetunPublicIpSensor(ip_coordinator, description, "home-vpn", device_info)
             for description in PUBLIC_IP_SENSORS
         ),
         GluetunConnectedBinarySensor(ip_coordinator, "home-vpn", device_info),
