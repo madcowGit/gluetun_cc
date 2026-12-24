@@ -19,6 +19,13 @@ from custom_components.gluetun_cc.const import (
     DEFAULT_INSTANCE_NAME,
     VPN_STATUS_ENDPOINT,
 )
+from custom_components.gluetun_cc.device_tracker import GluetunTrackerEntity
+from custom_components.gluetun_cc.sensor import (
+    PUBLIC_IP_SENSORS,
+    GluetunPublicIpSensor,
+    GluetunStatusSensor,
+)
+from custom_components.gluetun_cc.switch import GluetunSwitch
 
 
 def _response_context(status: int, *, text: str = "", json_data=None):
@@ -188,6 +195,27 @@ def test_connected_binary_sensor_uses_connectivity_device_class():
     sensor = GluetunConnectedBinarySensor(vpn_coordinator, "home-vpn", MagicMock())
 
     assert sensor.device_class is BinarySensorDeviceClass.CONNECTIVITY
+
+
+def test_entity_names_do_not_start_with_gluetun():
+    vpn_coordinator = MagicMock()
+    ip_coordinator = MagicMock()
+    device_info = MagicMock()
+
+    entities = [
+        GluetunStatusSensor(vpn_coordinator, "home-vpn", device_info),
+        *(
+            GluetunPublicIpSensor(
+                ip_coordinator, description, "home-vpn", device_info
+            )
+            for description in PUBLIC_IP_SENSORS
+        ),
+        GluetunConnectedBinarySensor(ip_coordinator, "home-vpn", device_info),
+        GluetunTrackerEntity(ip_coordinator, "home-vpn", device_info),
+        GluetunSwitch(vpn_coordinator, "home-vpn", device_info),
+    ]
+
+    assert all(not entity.name.startswith("Gluetun") for entity in entities)
 
 
 def test_api_set_vpn_status_sends_put_request(monkeypatch):
