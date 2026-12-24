@@ -52,7 +52,8 @@ async def _validate_connection(
             if response.status != 200:
                 return "cannot_connect"
             try:
-                payload = await response.json()
+                # Gluetun sends its JSON as text/plain, so skip the content type check.
+                payload = await response.json(content_type=None)
             except (aiohttp.ContentTypeError, ValueError):
                 return "invalid_response"
             return None if isinstance(payload, dict) else "invalid_response"
