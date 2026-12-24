@@ -52,7 +52,7 @@ class GluetunSwitch(CoordinatorEntity[GluetunCoordinator], SwitchEntity):
         device_info: DeviceInfo,
     ) -> None:
         super().__init__(coordinator)
-        self._attr_name = f"Gluetun {display_name} VPN"
+        self._attr_name = f"{display_name} VPN"
         self._attr_unique_id = f"gluetun_{display_name}_switch"
         self._attr_device_info = device_info
 

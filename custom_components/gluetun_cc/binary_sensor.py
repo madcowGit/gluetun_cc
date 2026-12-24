@@ -50,7 +50,7 @@ class GluetunConnectedBinarySensor(
         device_info: DeviceInfo,
     ) -> None:
         super().__init__(coordinator)
-        self._attr_name = f"Gluetun {display_name} Connected"
+        self._attr_name = f"{display_name} Connected"
         self._attr_unique_id = f"gluetun_{display_name}_connected_binary_sensor"
         self._attr_device_info = device_info
 

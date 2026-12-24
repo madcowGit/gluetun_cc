@@ -71,7 +71,7 @@ class GluetunStatusSensor(CoordinatorEntity[GluetunCoordinator], SensorEntity):
         self.entity_description = SensorEntityDescription(
             key="status", name="VPN status"
         )
-        self._attr_name = f"Gluetun {display_name} VPN status"
+        self._attr_name = f"{display_name} VPN status"
         self._attr_unique_id = f"gluetun_{display_name}_status_sensor"
         self._attr_device_info = device_info
 
@@ -96,7 +96,7 @@ class GluetunPublicIpSensor(
     ) -> None:
         super().__init__(coordinator)
         self.entity_description = description
-        self._attr_name = f"Gluetun {display_name} {description.name}"
+        self._attr_name = f"{display_name} {description.name}"
         self._attr_unique_id = f"gluetun_{display_name}_{description.key}_sensor"
         self._attr_device_info = device_info
 
